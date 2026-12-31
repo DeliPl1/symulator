@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "id": "symulator",
+  "version": "1.0.0",
+  "name": "Symulator zaczarowania",
+  "environment": "client",
+  "entrypoints": { "client": ["com.example.symulator.SymulatorMod"] },
+  "depends": { "fabricloader": "*", "minecraft": "~1.21.4", "fabric-api": "*" }
+}
