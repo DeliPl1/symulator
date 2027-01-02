@@ -1,5 +1,10 @@
 name: build
-on: [push, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,3 +22,11 @@ jobs:
         with:
           name: mod
           path: build/libs/*.jar
+      - name: Zapisz jar na galezi gotowy-jar
+        run: |
+          mkdir /tmp/jar && cp build/libs/symulator-1.1.0.jar /tmp/jar/
+          cd /tmp/jar && git init -q -b gotowy-jar
+          git config user.name github-actions
+          git config user.email github-actions@users.noreply.github.com
+          git add . && git commit -qm "Gotowy jar"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" gotowy-jar
