@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "id": "symulator",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "name": "Symulator zaczarowania",
   "environment": "client",
   "entrypoints": { "client": ["com.example.symulator.SymulatorMod"] },

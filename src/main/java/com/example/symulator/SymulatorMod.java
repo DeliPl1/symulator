@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallba
 public class SymulatorMod implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        Opis.register();
         ClientCommandRegistrationCallback.EVENT.register((dispatcher, access) ->
             dispatcher.register(ClientCommandManager.literal("symulator").executes(ctx -> {
                 var client = ctx.getSource().getClient();
